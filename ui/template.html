@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Citadel · AWS Security Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c151f;color:#fafbfd;font:500 16px Arial,Helvetica,sans-serif;overflow:hidden;--a:#83ffd1;--m:clamp(18px,2.4vw,48px)}#lab{width:100%;height:100dvh;min-height:300px;position:relative;overflow:hidden;isolation:isolate}
+canvas,#leader,#labels,#flat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}canvas{touch-action:none;pointer-events:auto;cursor:grab}canvas:active{cursor:grabbing}
+button{cursor:pointer;font:inherit;background:none;color:inherit;border:none;padding:0;touch-action:manipulation}button:hover{color:var(--a)}button:focus-visible{outline:2px solid #ffb451;outline-offset:4px}
+.brand,#mode,.tools,#action{position:absolute;display:flex;align-items:center;gap:16px}
+.brand,#mode{top:clamp(18px,3.2vh,44px)}.brand{left:var(--m)}.brand svg{width:clamp(32px,3.5vw,65px)}.brand b{letter-spacing:.42em;font-size:clamp(16px,1.54vw,31px)}.brand small{font:600 .42em Arial;display:block;letter-spacing:.39em;margin-top:4px}
+#mode,.tools{right:var(--m)}#mode{letter-spacing:.19em;font-size:clamp(10px,1vw,18px)}#mode:before{content:"";width:.94em;height:.94em;border:2px solid #ffb32a;border-radius:50%}
+svg{display:block}#sound,.tools button,.close{width:40px;height:40px;display:grid;place-items:center}#sound svg,.tools svg{width:26px;stroke:currentColor;stroke-width:1.5;fill:none}
+.tools,#action{bottom:clamp(20px,3.6vh,55px)}.tools{gap:10px}#action{left:var(--m);background:var(--a);color:#0b1918;border-radius:11px;font-size:clamp(16px,1.4vw,26px);font-weight:700;letter-spacing:-.03em;padding:.72em 1.12em;gap:12px}#action:hover{filter:brightness(1.09)}
+#action i{width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:14px solid currentColor}#action.playing i{border:0;border-inline:4px solid;width:12px;height:15px}
+.node{pointer-events:auto;position:absolute;white-space:nowrap;transform:translateY(-50%);font-size:clamp(13px,1.56vw,32px);font-weight:600;letter-spacing:-.035em;text-shadow:0 1px 6px #000,0 0 14px #09121b;line-height:1.1;text-align:left;padding:6px}
+.node small{font:500 .73em/1.3 Arial;display:block;letter-spacing:0;margin-top:3px}.node.center{transform:translate(-50%,-50%);text-align:center}.node.right{transform:translate(-100%,-50%);text-align:right}
+.node small span{color:var(--a);font-size:.88em;margin-right:5px}#readout{position:absolute;left:35.5%;bottom:8.4%;max-width:40%;font:clamp(14px,1.35vw,26px)/1.25 'Courier New',monospace;letter-spacing:-.025em;overflow-wrap:anywhere;text-align:left}#readout small{display:block;font-size:.76em;border-top:1px solid #718082;margin-top:7px;padding-top:7px;letter-spacing:0}#change{color:var(--a)}.tools .axis{margin-left:12px;width:75px;stroke:none}
+dialog{color:white;background:#101c26;border:1px solid #344853;width:min(400px,94vw);margin:auto var(--m) auto auto;max-height:85dvh;padding:26px;box-shadow:0 18px 60px #0008}dialog::backdrop{background:#060c1459}.close{position:absolute;right:8px;top:8px;font-size:28px}h2{margin:15px 0;letter-spacing:-.04em}p{color:#ced9e2;line-height:1.55}#evidence{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font:14px/1.8 monospace;color:var(--a)}#history{max-width:35vw;padding:.5em;background:#152431;color:white}#flat{display:none}#flat.show{display:block}
+@media(max-aspect-ratio: 9/10){
+.brand{gap:8px}.brand b{letter-spacing:.29em;font-size:15px}.brand small{font-size:6px}.brand svg{width:29px}#mode{gap:6px;font-size:9px;letter-spacing:.12em}#sound{width:29px;height:32px}#sound svg{width:21px}
+.node{font-size:clamp(14px,3.9vw,23px);transform:translate(-50%,-50%);text-align:center}.node small{font-size:.8em}#action{font-size:16px;padding:14px 17px;gap:8px}.tools{gap:1px}.tools,#action{bottom:calc(18px + env(safe-area-inset-bottom))}.axis{display:none}#readout{left:var(--m);max-width:92%;bottom:calc(11% + env(safe-area-inset-bottom));font-size:clamp(14px,3.8vw,20px)}#readout small{padding-top:5px;margin-top:4px}#change{margin-left:.6em}#readout br{display:none}dialog{margin:auto}#history{max-width:88vw}}
+@media(max-height:530px){.brand,#mode{top:8px}.brand svg{width:25px}.brand b{font-size:13px}.tools,#action{bottom:10px}#action{font-size:14px;padding:10px}.axis{display:none}.tools{gap:0}#readout{font-size:12px;bottom:4%}.node{font-size:12px}}
+@media(max-width:365px){.tools button{width:32px}#action{font-size:14px;padding:14px 10px}#readout{font-size:13px}}
+</style>
+<div id="lab">
+<canvas id="scene" aria-label="Citadel cloud architecture. Drag to rotate or choose a service label."></canvas>
+<svg id="flat" aria-hidden="true"></svg>
+<svg id="leader" aria-hidden="true"><path fill="none" stroke="var(--a)" stroke-width="1.4"/><circle r="4" fill="var(--a)"/></svg>
+<div id="labels"></div>
+<div class="brand"><svg viewBox="0 0 46 42"><path d="M2 34V17l6-6 6 6v22m3 2V9l6-7 6 7v32m3-2V17l6-6 6 6v17" stroke="white" stroke-width="2" fill="none"/></svg><b>CITADEL<small>AWS SECURITY LAB</small></b></div>
+<div id="mode"><span id="source">SIMULATION</span><button id="sound" aria-label="Sound effects" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path id="waves" d="M16 9l6 6m0-6-6 6"/></svg></button></div>
+<button id="action"><i></i><span>Replay incident</span></button>
+<button id="readout" aria-live="polite"><span id="control"></span><br><span id="change"></span><small id="log"></small></button>
+<div class="tools">
+<button id="plus" aria-label="Zoom in"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11"/><path d="M6 13h14M13 6v14"/></svg></button>
+<button id="minus" aria-label="Zoom out"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11"/><path d="M6 13h14"/></svg></button>
+<button id="reset" aria-label="Reset view"><svg viewBox="0 0 26 26"><path d="M23 12a10 10 0 00-18-5L2 10m0-7v7h7m-6 4a10 10 0 0018 5l3-3m0 7v-7h-7"/></svg></button>
+<svg class="axis" viewBox="0 0 90 60"><path d="M43 35V13" stroke="#75f3bd" stroke-width="2"/><path d="M43 35l-28 11" stroke="#fc7286" stroke-width="2"/><path d="M43 35l30 12" stroke="#58a6fb" stroke-width="2"/><g fill="#fff" font-size="12"><text x="39" y="11">Z</text><text x="5" y="53">X</text><text x="77" y="53">Y</text></g></svg></div>
+<dialog id="info"><button class="close" aria-label="Close">×</button><small id="kind"></small><h2></h2><p></p><div id="evidence"></div><p style="font-size:13px">Austin Vilakazi · Citadel</p></dialog>
+</div>
+<script>window.citadelData=/*DATA*/null;</script>
+<!-- /*LICENCE*/ -->
+<script>/*LAB*/</script></html>

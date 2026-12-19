@@ -1,0 +1,22 @@
+Local test run | Python 3.12.16 | boto3 1.45.5 | moto 5.2.7
+python -m unittest -v
+
+test_escape (test_app.AppTests.test_escape) ... ok
+test_http (test_app.AppTests.test_http) ... ok
+test_round_trip (test_app.AppTests.test_round_trip) ... ok
+test_denied (test_guard.Tests.test_denied) ... ok
+test_each_flag (test_guard.Tests.test_each_flag) ... ok
+test_missing_config (test_guard.Tests.test_missing_config) ... ok
+test_sequence (test_guard.Tests.test_sequence) ... ok
+test_target (test_guard.Tests.test_target) ... ok
+test_verification (test_guard.Tests.test_verification) ... ok
+test_pipeline (test_integration.Integration.test_pipeline) ... ok
+test_recovery (test_integration.Integration.test_recovery) ... ok
+test_denied_write_does_not_report_restored (test_retries.FailureTests.test_denied_write_does_not_report_restored) ... ok
+test_retry_after_history_failure_does_not_repeat_repair (test_retries.FailureTests.test_retry_after_history_failure_does_not_repeat_repair) ... ok
+test_verification_checks_every_flag (test_retries.FailureTests.test_verification_checks_every_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.672s
+
+OK

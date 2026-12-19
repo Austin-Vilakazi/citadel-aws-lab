@@ -1,0 +1,26 @@
+{
+  "source": "LOCAL SIMULATION",
+  "steps": [
+    {
+      "status": "COMPLIANT",
+      "changed_controls": []
+    },
+    {
+      "status": "DRIFT",
+      "changed_controls": [
+        "BlockPublicPolicy"
+      ]
+    },
+    {
+      "status": "RESTORED",
+      "changed_controls": [
+        "BlockPublicPolicy"
+      ]
+    },
+    {
+      "status": "COMPLIANT",
+      "changed_controls": []
+    }
+  ],
+  "writes": 1
+}
